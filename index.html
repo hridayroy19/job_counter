@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>হিন্দু ধর্মের অনুজায় — জপ কাউন্টার</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Devanagari+Sanskrit&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --saffron: #ff9933;
+        --deep-red: #8b0000;
+        --gold: #d4a017;
+        --gold-light: #ffd700;
+        --cream: #fff8ee;
+        --cream-dark: #f5e6c8;
+        --cream-mid: #faebd7;
+        --text-dark: #3b1000;
+        --text-mid: #6b2e00;
+        --border-gold: rgba(212, 160, 23, 0.35);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Noto Serif Bengali", serif;
+        background: var(--cream);
+        color: var(--text-dark);
+        min-height: 100vh;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        background: linear-gradient(
+          180deg,
+          #f5c46a 0%,
+          #e8913a 35%,
+          #c45c10 70%,
+          #7a1800 100%
+        );
+        min-height: 240px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 20px 48px;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .hero-om-left {
+        position: absolute;
+        top: 16px;
+        left: 18px;
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        font-size: 36px;
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-sun {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        background: radial-gradient(
+          circle,
+          #fff8b0 30%,
+          #f5c842 70%,
+          #e6940a 100%
+        );
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 6px rgba(255, 215, 0, 0.2),
+          0 0 0 12px rgba(255, 215, 0, 0.1);
+      }
+
+      /* temple silhouette */
+      .hero-temple {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 160px;
+        opacity: 0.18;
+      }
+
+      /* krishna silhouette */
+      .hero-krishna {
+        position: absolute;
+        bottom: 0;
+        right: 10px;
+        height: 180px;
+        opacity: 0.22;
+      }
+
+      .hero-title {
+        font-size: clamp(28px, 7vw, 48px);
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 2px 12px rgba(100, 10, 0, 0.5);
+        line-height: 1.2;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 10px 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-divider span {
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        font-size: 18px;
+        color: var(--gold-light);
+        opacity: 0.9;
+      }
+
+      .hero-divider::before,
+      .hero-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 215, 0, 0.6),
+          transparent
+        );
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+        color: rgba(255, 245, 220, 0.9);
+        letter-spacing: 0.5px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-ornament {
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        font-size: 22px;
+        color: rgba(255, 215, 0, 0.7);
+        margin-top: 8px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ── NAV ── */
+      nav {
+        background: var(--deep-red);
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 13px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(255, 245, 220, 0.8);
+        cursor: pointer;
+        white-space: nowrap;
+        text-decoration: none;
+        border-bottom: 3px solid transparent;
+        transition:
+          color 0.2s,
+          border-color 0.2s,
+          background 0.2s;
+        font-family: "Noto Serif Bengali", serif;
+      }
+
+      .nav-item:hover {
+        color: #ffd700;
+      }
+      .nav-item.active {
+        color: #ffd700;
+        border-bottom-color: #ffd700;
+        background: rgba(255, 215, 0, 0.08);
+      }
+
+      .nav-icon {
+        font-size: 15px;
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        display: none;
+        padding: 28px 16px 40px;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      section.active-section {
+        display: block;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .section-heading h2 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--deep-red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .section-heading h2 .deco {
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        color: var(--gold);
+        font-size: 18px;
+      }
+
+      .section-heading p {
+        font-size: 14px;
+        color: var(--text-mid);
+        margin-top: 4px;
+      }
+
+      .thin-divider {
+        width: 80px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 8px auto 0;
+      }
+
+      /* ── COUNTER CARD ── */
+      .counter-card {
+        background: var(--cream-mid);
+        border: 1.5px solid var(--border-gold);
+        border-radius: 20px;
+        padding: 28px 20px;
+        text-align: center;
+        box-shadow: 0 4px 24px rgba(139, 0, 0, 0.08);
+      }
+
+      /* mala ring */
+      .mala-wrap {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        margin: 0 auto 20px;
+      }
+
+      .mala-wrap svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .counter-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 38% 35%,
+          #fff3cc,
+          #e8b800 60%,
+          #b87a00
+        );
+        border: 3px solid #d4a017;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 2px 16px rgba(180, 120, 0, 0.35),
+          inset 0 1px 3px rgba(255, 255, 255, 0.4);
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .counter-btn:active {
+        transform: translate(-50%, -50%) scale(0.94);
+      }
+
+      .count-num {
+        font-size: 46px;
+        font-weight: 700;
+        color: var(--deep-red);
+        line-height: 1;
+        text-shadow: 0 1px 4px rgba(180, 80, 0, 0.2);
+      }
+
+      .count-total {
+        font-size: 13px;
+        color: var(--text-mid);
+        font-weight: 600;
+      }
+
+      .count-label {
+        font-size: 12px;
+        color: var(--text-mid);
+        margin-top: 4px;
+        letter-spacing: 1px;
+      }
+
+      /* big jap button */
+      .jap-btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 16px 24px;
+        background: linear-gradient(135deg, #e07b20, #c65200);
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 4px 16px rgba(180, 60, 0, 0.35);
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+        margin: 0 auto 12px;
+        letter-spacing: 0.5px;
+      }
+
+      .jap-btn:active {
+        transform: scale(0.97);
+        box-shadow: 0 2px 8px rgba(180, 60, 0, 0.4);
+      }
+
+      .reset-btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 12px 24px;
+        background: transparent;
+        border: 1.5px solid var(--border-gold);
+        border-radius: 12px;
+        color: var(--text-mid);
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background 0.2s;
+        margin: 0 auto 10px;
+      }
+
+      .reset-btn:hover {
+        background: rgba(212, 160, 23, 0.1);
+      }
+
+      .info-note {
+        font-size: 12px;
+        color: var(--text-mid);
+        opacity: 0.7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      /* stats row */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .stat-box {
+        background: var(--cream);
+        border: 1px solid var(--border-gold);
+        border-radius: 12px;
+        padding: 12px 8px;
+        text-align: center;
+      }
+
+      .stat-val {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--deep-red);
+      }
+
+      .stat-lbl {
+        font-size: 11px;
+        color: var(--text-mid);
+        margin-top: 2px;
+        letter-spacing: 0.5px;
+      }
+
+      /* importance card */
+      .imp-card {
+        margin-top: 22px;
+        background: var(--cream);
+        border: 1px solid var(--border-gold);
+        border-radius: 14px;
+        padding: 18px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .imp-icon {
+        font-size: 32px;
+      }
+
+      .imp-text {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--text-mid);
+      }
+
+      .imp-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--deep-red);
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* ── MANTRA SECTION ── */
+      .mantra-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .mantra-card {
+        background: var(--cream-mid);
+        border: 1px solid var(--border-gold);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+
+      .mantra-card .deity-tag {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--saffron);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 6px;
+      }
+
+      .mantra-card .mantra-text {
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        font-size: 17px;
+        color: var(--deep-red);
+        line-height: 1.8;
+        margin-bottom: 6px;
+      }
+
+      .mantra-card .mantra-meaning {
+        font-size: 12px;
+        color: var(--text-mid);
+        line-height: 1.6;
+      }
+
+      /* ── SCRIPTURE SECTION ── */
+      .scripture-card {
+        background: var(--cream-mid);
+        border-left: 4px solid var(--saffron);
+        border-radius: 0 12px 12px 0;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+
+      .scripture-source {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--saffron);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .scripture-text {
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        font-size: 16px;
+        color: var(--deep-red);
+        line-height: 1.8;
+        margin-bottom: 6px;
+      }
+
+      .scripture-trans {
+        font-size: 13px;
+        color: var(--text-mid);
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      /* ── CONTACT ── */
+      .contact-card {
+        background: var(--cream-mid);
+        border: 1px solid var(--border-gold);
+        border-radius: 14px;
+        padding: 22px 20px;
+        text-align: center;
+        margin-bottom: 14px;
+      }
+
+      .contact-icon {
+        font-size: 36px;
+        margin-bottom: 8px;
+      }
+      .contact-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--deep-red);
+        margin-bottom: 6px;
+      }
+      .contact-text {
+        font-size: 13px;
+        color: var(--text-mid);
+        line-height: 1.6;
+      }
+
+      /* ── QUOTE TICKER ── */
+      .quote-ticker {
+        background: linear-gradient(135deg, #7a1800, #5a0f00);
+        border-radius: 14px;
+        padding: 16px 20px;
+        text-align: center;
+        margin-top: 22px;
+      }
+
+      .quote-ticker .qt-label {
+        font-size: 11px;
+        color: rgba(255, 215, 0, 0.6);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .quote-ticker .qt-text {
+        font-size: 16px;
+        color: #ffd700;
+        line-height: 1.7;
+        min-height: 48px;
+        transition: opacity 0.4s;
+      }
+
+      /* ── BENEFITS ── */
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 6px;
+      }
+
+      .benefit-card {
+        background: var(--cream-mid);
+        border: 1px solid var(--border-gold);
+        border-radius: 14px;
+        padding: 16px 14px;
+        text-align: center;
+      }
+
+      .benefit-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .benefit-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--deep-red);
+        margin-bottom: 4px;
+      }
+      .benefit-text {
+        font-size: 12px;
+        color: var(--text-mid);
+        line-height: 1.6;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--deep-red);
+        padding: 20px 16px;
+        text-align: center;
+        color: rgba(255, 245, 220, 0.75);
+        font-size: 12px;
+      }
+
+      footer .footer-om {
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        font-size: 28px;
+        color: var(--gold-light);
+        margin-bottom: 6px;
+      }
+
+      footer .footer-maha-mantra {
+        font-size: 13px;
+        color: rgba(255, 215, 0, 0.8);
+        line-height: 1.9;
+        margin-bottom: 12px;
+      }
+
+      footer .social-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 10px;
+      }
+
+      footer .social-row a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        border-radius: 50%;
+        color: rgba(255, 215, 0, 0.8);
+        text-decoration: none;
+        font-size: 16px;
+        transition: background 0.2s;
+      }
+
+      footer .social-row a:hover {
+        background: rgba(255, 215, 0, 0.1);
+      }
+
+      footer .copy {
+        font-size: 11px;
+        opacity: 0.55;
+        margin-top: 6px;
+      }
+
+      /* ── COMPLETION MODAL ── */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s;
+      }
+
+      .modal-overlay.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-box {
+        background: linear-gradient(160deg, #3d0900, #1e0500);
+        border: 2px solid var(--gold);
+        border-radius: 20px;
+        padding: 32px 28px;
+        max-width: 300px;
+        width: 90%;
+        text-align: center;
+        transform: scale(0.85);
+        transition: transform 0.35s;
+      }
+
+      .modal-overlay.show .modal-box {
+        transform: scale(1);
+      }
+
+      .modal-lamp {
+        font-size: 48px;
+        margin-bottom: 8px;
+      }
+
+      .modal-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffd700;
+        margin-bottom: 10px;
+      }
+
+      .modal-body {
+        font-size: 14px;
+        color: rgba(255, 245, 220, 0.8);
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      .modal-ok {
+        padding: 12px 36px;
+        background: linear-gradient(135deg, #b8860b, #8b4513);
+        border: 2px solid #ffd700;
+        border-radius: 10px;
+        color: #ffd700;
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 15px;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .modal-ok:hover {
+        opacity: 0.85;
+      }
+
+      /* confetti dots */
+      .confetti-dot {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: fall 1.5s ease-in forwards;
+        z-index: 1001;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-20px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* responsive */
+      @media (min-width: 480px) {
+        .benefits-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stats-row {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (min-width: 640px) {
+        .benefits-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      @media (max-width: 360px) {
+        .nav-item {
+          padding: 12px 12px;
+          font-size: 12px;
+        }
+        .count-num {
+          font-size: 38px;
+        }
+        .counter-btn {
+          width: 112px;
+          height: 112px;
+        }
+        .mala-wrap {
+          width: 190px;
+          height: 190px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══ HERO ══ -->
+    <header class="hero">
+      <div class="hero-om-left">ॐ</div>
+      <div class="hero-sun"></div>
+
+      <!-- Temple SVG silhouette -->
+      <svg
+        class="hero-temple"
+        viewBox="0 0 140 180"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <polygon points="70,0 80,30 60,30" fill="white" />
+        <rect x="60" y="28" width="20" height="14" fill="white" />
+        <polygon points="55,42 85,42 90,58 50,58" fill="white" />
+        <rect x="48" y="56" width="44" height="20" fill="white" />
+        <polygon points="40,76 100,76 106,96 34,96" fill="white" />
+        <rect x="32" y="94" width="76" height="86" fill="white" />
+        <rect x="52" y="130" width="36" height="50" fill="#3d0900" />
+        <rect x="44" y="106" width="12" height="20" rx="2" fill="#3d0900" />
+        <rect x="84" y="106" width="12" height="20" rx="2" fill="#3d0900" />
+        <rect x="58" y="106" width="24" height="16" rx="2" fill="#3d0900" />
+      </svg>
+
+      <!-- Krishna SVG silhouette -->
+      <svg
+        class="hero-krishna"
+        viewBox="0 0 80 180"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse cx="40" cy="18" rx="14" ry="16" fill="white" />
+        <!-- peacock feather crown -->
+        <ellipse cx="40" cy="5" rx="4" ry="10" fill="white" opacity="0.7" />
+        <ellipse cx="32" cy="7" rx="3" ry="8" fill="white" opacity="0.5" />
+        <ellipse cx="48" cy="7" rx="3" ry="8" fill="white" opacity="0.5" />
+        <!-- body -->
+        <path
+          d="M26 34 Q20 60 22 90 Q28 95 40 94 Q52 95 58 90 Q60 60 54 34 Z"
+          fill="white"
+        />
+        <!-- flute arms -->
+        <path
+          d="M26 50 Q12 46 8 42"
+          stroke="white"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M54 50 Q68 46 72 42"
+          stroke="white"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <rect
+          x="6"
+          y="40"
+          width="26"
+          height="4"
+          rx="2"
+          fill="white"
+          transform="rotate(-8 6 40)"
+        />
+        <!-- legs -->
+        <path
+          d="M32 94 Q28 130 30 170"
+          stroke="white"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <path
+          d="M48 94 Q52 130 50 170"
+          stroke="white"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <h1 class="hero-title">হিন্দু ধর্মের অনুজায়</h1>
+      <div class="hero-divider"><span>❖</span></div>
+      <p class="hero-subtitle">ভগবানের নাম স্মরণ ও জপ করুন</p>
+      <div class="hero-ornament">🪷</div>
+    </header>
+
+    <!-- ══ NAV ══ -->
+    <nav id="mainNav">
+      <a
+        class="nav-item active"
+        data-section="counter"
+        onclick="showSection('counter', this)"
+      >
+        <span class="nav-icon">🏠</span> হোম
+      </a>
+      <a
+        class="nav-item"
+        data-section="counter"
+        onclick="showSection('counter', this)"
+      >
+        <span class="nav-icon">🔆</span> জপ কাউন্টার
+      </a>
+      <a
+        class="nav-item"
+        data-section="mantra"
+        onclick="showSection('mantra', this)"
+      >
+        <span class="nav-icon">📖</span> মন্ত্র সমূহ
+      </a>
+      <a
+        class="nav-item"
+        data-section="shastra"
+        onclick="showSection('shastra', this)"
+      >
+        <span class="nav-icon">🌸</span> শাস্ত্র
+      </a>
+      <a
+        class="nav-item"
+        data-section="contact"
+        onclick="showSection('contact', this)"
+      >
+        <span class="nav-icon">📞</span> যোগাযোগ
+      </a>
+    </nav>
+
+    <!-- ══ COUNTER SECTION ══ -->
+    <section id="sec-counter" class="active-section">
+      <div class="section-heading">
+        <h2>
+          <span class="deco">❖</span> নাম জপ কাউন্টার
+          <span class="deco">❖</span>
+        </h2>
+        <div class="thin-divider"></div>
+        <p>ভগবানের নাম জপ করুন এবং মানসিক শান্তি অর্জন করুন।</p>
+      </div>
+
+      <div class="counter-card">
+        <!-- Mala ring with SVG -->
+        <div class="mala-wrap">
+          <svg
+            id="malaSvg"
+            viewBox="0 0 220 220"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="arcG" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b8860b" />
+                <stop offset="100%" stop-color="#FFD700" />
+              </linearGradient>
+            </defs>
+            <!-- Decorative border ring -->
+            <circle
+              cx="110"
+              cy="110"
+              r="104"
+              fill="none"
+              stroke="rgba(212,160,23,0.2)"
+              stroke-width="4"
+            />
+            <circle
+              cx="110"
+              cy="110"
+              r="98"
+              fill="none"
+              stroke="rgba(212,160,23,0.15)"
+              stroke-width="1"
+            />
+            <!-- Background track -->
+            <circle
+              cx="110"
+              cy="110"
+              r="100"
+              fill="none"
+              stroke="rgba(212,160,23,0.15)"
+              stroke-width="12"
+            />
+            <!-- Progress arc -->
+            <circle
+              id="progressArc"
+              cx="110"
+              cy="110"
+              r="100"
+              fill="none"
+              stroke="url(#arcG)"
+              stroke-width="12"
+              stroke-dasharray="628.3"
+              stroke-dashoffset="628.3"
+              stroke-linecap="round"
+              transform="rotate(-90 110 110)"
+            />
+            <!-- Bead dots -->
+            <g id="beadGroup"></g>
+            <!-- Pulse ring (animation) -->
+            <circle
+              id="pulseRing"
+              cx="110"
+              cy="110"
+              r="100"
+              fill="none"
+              stroke="rgba(255,215,0,0.5)"
+              stroke-width="1.5"
+              opacity="0"
+            />
+          </svg>
+          <button class="counter-btn" id="mainBtn" onclick="triggerCount()">
+            <div class="count-num" id="countNum">0</div>
+            <div class="count-total">/ 108</div>
+          </button>
+        </div>
+
+        <div class="count-label">জপ গণনা</div>
+
+        <div style="height: 16px"></div>
+
+        <button class="jap-btn" onclick="triggerCount()">
+          নাম জপ করুন <span style="font-size: 20px">🙏</span>
+        </button>
+
+        <button class="reset-btn" onclick="doReset()">
+          <span>↺</span> রিসেট করুন
+        </button>
+
+        <p class="info-note">
+          <span style="font-size: 14px">ℹ️</span>
+          ১০৮ বার জপ হলে কাউন্টার স্বয়ংক্রিয়ভাবে রিসেট হবে।
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="statToday">0</div>
+            <div class="stat-lbl">আজকের জপ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statMala">0</div>
+            <div class="stat-lbl">মালা সম্পূর্ণ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statTotal">0</div>
+            <div class="stat-lbl">মোট জপ</div>
+          </div>
+        </div>
+
+        <!-- Importance card -->
+        <div class="imp-card">
+          <div class="imp-icon">🙏</div>
+          <div>
+            <div class="imp-title">
+              <span class="deco" style="font-size: 14px">❖</span> জপের গুরুত্ব
+              <span class="deco" style="font-size: 14px">❖</span>
+            </div>
+            <div class="imp-text">
+              নাম জপ মনেকে শান্ত করে, পাপ দূর করে এবং ভগবানের কাছে আমাদেরকে
+              নিয়ে যায়।
+            </div>
+          </div>
+          <div class="imp-icon">📿</div>
+        </div>
+
+        <!-- Rotating quote ticker -->
+        <div class="quote-ticker" id="quoteTicker">
+          <div class="qt-label">✦ মহামন্ত্র ✦</div>
+          <div class="qt-text" id="quoteText">
+            হরে কৃষ্ণ হরে কৃষ্ণ, কৃষ্ণ কৃষ্ণ হরে হরে।<br />
+            হরে রাম হরে রাম, রাম রাম হরে হরে ॥
+          </div>
+        </div>
+
+        <!-- Benefits -->
+        <div style="margin-top: 22px">
+          <div class="section-heading">
+            <h2 style="font-size: 17px">
+              <span class="deco">❖</span> জপের উপকারিতা
+              <span class="deco">❖</span>
+            </h2>
+            <div class="thin-divider"></div>
+          </div>
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <div class="benefit-icon">🧘</div>
+              <div class="benefit-title">মানসিক শান্তি</div>
+              <div class="benefit-text">নিয়মিত জপে মন শান্ত ও স্থির হয়।</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">🎯</div>
+              <div class="benefit-title">একাগ্রতা বৃদ্ধি</div>
+              <div class="benefit-text">মনোযোগ ও একাগ্রতা বৃদ্ধি পায়।</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">⭐</div>
+              <div class="benefit-title">আধ্যাত্মিক উন্নতি</div>
+              <div class="benefit-text">আত্মিক উন্নতি ও মোক্ষ লাভের পথ।</div>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">☀️</div>
+              <div class="benefit-title">ইতিবাচক চিন্তা</div>
+              <div class="benefit-text">
+                নেতিবাচক চিন্তা দূর হয়, ইতিবাচকতা আসে।
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ MANTRA SECTION ══ -->
+    <section id="sec-mantra">
+      <div class="section-heading">
+        <h2>
+          <span class="deco">❖</span> মন্ত্র সমূহ <span class="deco">❖</span>
+        </h2>
+        <div class="thin-divider"></div>
+        <p>পবিত্র সংস্কৃত মন্ত্র ও তাদের অর্থ</p>
+      </div>
+
+      <div class="mantra-grid">
+        <div class="mantra-card">
+          <div class="deity-tag">✦ বিষ্ণু মন্ত্র</div>
+          <div class="mantra-text">ॐ नमो भगवते वासुदेवाय</div>
+          <div class="mantra-meaning">
+            ওঁ নমো ভগবতে বাসুদেবায় — হে বাসুদেব (কৃষ্ণ), আপনাকে প্রণাম।
+          </div>
+        </div>
+        <div class="mantra-card">
+          <div class="deity-tag">✦ শিব মন্ত্র</div>
+          <div class="mantra-text">ॐ नमः शिवाय</div>
+          <div class="mantra-meaning">
+            ওঁ নমঃ শিবায় — হে শিব, আপনাকে প্রণাম। পঞ্চাক্ষরী মন্ত্র।
+          </div>
+        </div>
+        <div class="mantra-card">
+          <div class="deity-tag">✦ গায়ত্রী মন্ত্র</div>
+          <div class="mantra-text">ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं</div>
+          <div class="mantra-meaning">
+            হে সূর্যদেব, আপনার শ্রেষ্ঠ তেজ ধ্যান করি — আমাদের বুদ্ধি প্রেরণা
+            দিন।
+          </div>
+        </div>
+        <div class="mantra-card">
+          <div class="deity-tag">✦ দুর্গা মন্ত্র</div>
+          <div class="mantra-text">ॐ दुं दुर्गायै नमः</div>
+          <div class="mantra-meaning">
+            ওঁ দুং দুর্গায়ৈ নমঃ — হে দুর্গা মা, আপনাকে প্রণাম।
+          </div>
+        </div>
+        <div class="mantra-card">
+          <div class="deity-tag">✦ গণেশ মন্ত্র</div>
+          <div class="mantra-text">ॐ गं गणपतये नमः</div>
+          <div class="mantra-meaning">
+            ওঁ গং গণপতয়ে নমঃ — হে গণেশ, বিঘ্ন দূর করুন ও আশীর্বাদ করুন।
+          </div>
+        </div>
+        <div class="mantra-card">
+          <div class="deity-tag">✦ মহামন্ত্র</div>
+          <div class="mantra-text">
+            হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে।<br />হরে রাম হরে রাম রাম
+            রাম হরে হরে ॥
+          </div>
+          <div class="mantra-meaning">
+            কলিযুগের সর্বশ্রেষ্ঠ মুক্তি মন্ত্র। ১০৮ বার জপ করলে বিশেষ ফল পাওয়া
+            যায়।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SHASTRA SECTION ══ -->
+    <section id="sec-shastra">
+      <div class="section-heading">
+        <h2><span class="deco">❖</span> শাস্ত্র <span class="deco">❖</span></h2>
+        <div class="thin-divider"></div>
+        <p>পবিত্র শাস্ত্র থেকে জ্ঞান ও উপদেশ</p>
+      </div>
+
+      <div class="scripture-card">
+        <div class="scripture-source">✦ শ্রীমদ্ভগবদ্গীতা — ৯.২২</div>
+        <div class="scripture-text">
+          अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।<br />तेषां
+          नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥
+        </div>
+        <div class="scripture-trans">
+          যারা অনন্যভাবে আমার চিন্তা করে আমাকে উপাসনা করে, যারা সদা আমার সাথে
+          যুক্ত তাদের যোগক্ষেম আমি বহন করি।
+        </div>
+      </div>
+
+      <div class="scripture-card">
+        <div class="scripture-source">✦ শ্রীমদ্ভগবদ্গীতা — ৮.৭</div>
+        <div class="scripture-text">
+          तस्मात्सर्वेषु कालेषु मामनुस्मर युध्य च।<br />मय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम्॥
+        </div>
+        <div class="scripture-trans">
+          তাই সর্বদা আমাকে স্মরণ করো এবং যুদ্ধ করো। মনে ও বুদ্ধিতে আমাতে সমর্পিত
+          হলে নিঃসন্দেহে আমাকেই পাবে।
+        </div>
+      </div>
+
+      <div class="scripture-card">
+        <div class="scripture-source">✦ বিষ্ণু পুরাণ</div>
+        <div class="scripture-text">
+          नामसंकीर्तनं विष्णोर्जरापाप प्रणाशनम्।<br />भवरोगहरं शान्तिप्रदं
+          चित्तशोधनम्॥
+        </div>
+        <div class="scripture-trans">
+          বিষ্ণুর নাম সংকীর্তন জরা ও পাপ নাশ করে, সংসারের রোগ দূর করে, শান্তি
+          দেয় এবং চিত্ত শুদ্ধ করে।
+        </div>
+      </div>
+
+      <div class="scripture-card">
+        <div class="scripture-source">✦ ভাগবত পুরাণ — ২.১.১১</div>
+        <div class="scripture-text">
+          एतन्निर्विद्यमानानां इच्छतामकुतोभयम्।<br />योगिनां नृप निर्णीतं
+          हरेर्नामानुकीर्तनम्॥
+        </div>
+        <div class="scripture-trans">
+          যারা বিরক্ত, যারা কামনা করে, যোগীদের জন্য সবচেয়ে নিখুঁত পথ হলো হরির
+          নাম কীর্তন।
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONTACT SECTION ══ -->
+    <section id="sec-contact">
+      <div class="section-heading">
+        <h2><span class="deco">❖</span> যোগাযোগ <span class="deco">❖</span></h2>
+        <div class="thin-divider"></div>
+        <p>আমাদের সাথে যোগাযোগ করুন</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">🏛️</div>
+        <div class="contact-title">মন্দির পরিষেবা</div>
+        <div class="contact-text">
+          আমাদের অনলাইন ভক্তি সেবায় যোগ দিন। যেকোনো ধর্মীয় প্রশ্ন বা পরামর্শের
+          জন্য যোগাযোগ করুন।
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div class="contact-title">ইমেইল করুন</div>
+        <div class="contact-text">
+          info@hindudharmeronujay.com<br />আমরা ২৪ ঘণ্টার মধ্যে উত্তর দেওয়ার
+          চেষ্টা করি।
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <div class="contact-title">সোশ্যাল মিডিয়া</div>
+        <div class="contact-text">
+          আমাদের ফেসবুক, ইনস্টাগ্রাম ও ইউটিউব পেজে অনুসরণ করুন।
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 12px;
+          "
+        >
+          <a href="#" style="font-size: 22px; text-decoration: none">📘</a>
+          <a href="#" style="font-size: 22px; text-decoration: none">📷</a>
+          <a href="#" style="font-size: 22px; text-decoration: none">▶️</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">🙏</div>
+        <div class="contact-title">ভক্তিমূলক বার্তা</div>
+        <div class="contact-text">
+          আপনার ভক্তি ও সেবার জন্য ভগবান আপনাকে আশীর্বাদ করুন।<br /><span
+            style="
+              color: var(--saffron);
+              font-size: 15px;
+              font-family: &quot;Tiro Devanagari Sanskrit&quot;, serif;
+            "
+            >ॐ শান্তি শান্তি শান্তি ॐ</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+      <div class="footer-om">ॐ</div>
+      <div class="footer-maha-mantra">
+        হরে কৃষ্ণ হরে কৃষ্ণ, কৃষ্ণ কৃষ্ণ হরে হরে।<br />
+        হরে রাম হরে রাম, রাম রাম হরে হরে ॥
+      </div>
+      <div class="social-row">
+        <a href="#">f</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+      </div>
+      <div class="copy">© 2024 Hindu Dhormer Onujay | সকল অধিকার সংরক্ষিত</div>
+    </footer>
+
+    <!-- ══ COMPLETION MODAL ══ -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-box">
+        <div class="modal-lamp">🪔</div>
+        <div class="modal-title">জয় শ্রীহরি!</div>
+        <div class="modal-body">
+          এক মালা সম্পূর্ণ হয়েছে!<br />
+          ভগবানের কৃপা আপনার উপর বর্ষিত হোক।<br /><br />
+          <span
+            style="
+              font-family: &quot;Tiro Devanagari Sanskrit&quot;, serif;
+              font-size: 18px;
+              color: #ffd700;
+            "
+          >
+            ॐ নমো ভগবতে বাসুদেবায়
+          </span>
+        </div>
+        <button class="modal-ok" onclick="closeModal()">
+          পুনরায় শুরু করুন
+        </button>
+      </div>
+    </div>
+
+    <script>
+      /* ─── State ─── */
+      const TOTAL = 108;
+      let count = 0;
+      let malasDone = 0;
+      let todayJap = parseInt(localStorage.getItem("today_jap") || "0");
+      let totalJap = parseInt(localStorage.getItem("total_jap") || "0");
+      let lastDate = localStorage.getItem("last_date") || "";
+      let completing = false;
+
+      // Reset today count if new day
+      const today = new Date().toDateString();
+      if (lastDate !== today) {
+        todayJap = 0;
+        localStorage.setItem("today_jap", "0");
+        localStorage.setItem("last_date", today);
+      }
+
+      /* ─── Mala ring setup ─── */
+      function initBeads() {
+        const g = document.getElementById("beadGroup");
+        g.innerHTML = "";
+        for (let i = 0; i < TOTAL; i++) {
+          const angle = (i / TOTAL) * 2 * Math.PI - Math.PI / 2;
+          const x = (110 + 100 * Math.cos(angle)).toFixed(1);
+          const y = (110 + 100 * Math.sin(angle)).toFixed(1);
+          const c = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle",
+          );
+          c.setAttribute("cx", x);
+          c.setAttribute("cy", y);
+          c.setAttribute("r", i === 0 ? "4.5" : "2.5");
+          c.setAttribute("fill", i === 0 ? "#D4A017" : "rgba(212,160,23,0.18)");
+          c.setAttribute(
+            "stroke",
+            i === 0 ? "#FFD700" : "rgba(212,160,23,0.3)",
+          );
+          c.setAttribute("stroke-width", "0.5");
+          c.id = "b" + i;
+          g.appendChild(c);
+        }
+      }
+
+      /* ─── Update UI ─── */
+      function updateUI() {
+        document.getElementById("countNum").textContent = count;
+        const circ = 2 * Math.PI * 100;
+        const arc = document.getElementById("progressArc");
+        arc.setAttribute("stroke-dasharray", circ.toFixed(1));
+        arc.setAttribute(
+          "stroke-dashoffset",
+          (circ - (count / TOTAL) * circ).toFixed(1),
+        );
+
+        for (let i = 0; i < TOTAL; i++) {
+          const b = document.getElementById("b" + i);
+          if (!b) continue;
+          if (i < count) {
+            b.setAttribute("fill", "#D4A017");
+            b.setAttribute("stroke", "#FFD700");
+            b.setAttribute("r", i === 0 ? "4.5" : "3");
+          } else {
+            b.setAttribute(
+              "fill",
+              i === 0 ? "#D4A017" : "rgba(212,160,23,0.18)",
+            );
+            b.setAttribute(
+              "stroke",
+              i === 0 ? "#FFD700" : "rgba(212,160,23,0.3)",
+            );
+            b.setAttribute("r", i === 0 ? "4.5" : "2.5");
+          }
+        }
+
+        document.getElementById("statToday").textContent = todayJap;
+        document.getElementById("statMala").textContent = malasDone;
+        document.getElementById("statTotal").textContent = totalJap;
+      }
+
+      /* ─── Pulse animation ─── */
+      function pulseRing() {
+        const ring = document.getElementById("pulseRing");
+        let r = 100,
+          op = 0.6;
+        ring.setAttribute("opacity", op);
+        ring.setAttribute("r", r);
+        const step = () => {
+          r += 1.8;
+          op -= 0.07;
+          ring.setAttribute("r", r);
+          ring.setAttribute("opacity", Math.max(0, op));
+          if (op > 0) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      /* ─── Confetti ─── */
+      function launchConfetti() {
+        const colors = [
+          "#FFD700",
+          "#FF9933",
+          "#FF4500",
+          "#DC143C",
+          "#FF69B4",
+          "#00CED1",
+        ];
+        for (let i = 0; i < 36; i++) {
+          const d = document.createElement("div");
+          d.className = "confetti-dot";
+          d.style.cssText = `
+        left:${Math.random() * 100}vw;
+        top:${-10 + Math.random() * 20}px;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        width:${6 + Math.random() * 6}px;
+        height:${6 + Math.random() * 6}px;
+        border-radius:${Math.random() > 0.5 ? "50%" : "2px"};
+        animation-delay:${Math.random() * 0.8}s;
+        animation-duration:${1.2 + Math.random() * 1.2}s;
+      `;
+          document.body.appendChild(d);
+          setTimeout(() => d.remove(), 3000);
+        }
+      }
+
+      /* ─── Bell sound (Web Audio) ─── */
+      function playBell() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(
+            440,
+            ctx.currentTime + 1.2,
+          );
+          gain.gain.setValueAtTime(0.4, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+          osc.start();
+          osc.stop(ctx.currentTime + 1.5);
+        } catch (e) {}
+      }
+
+      /* ─── Click sound ─── */
+      function playClick() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(
+            440,
+            ctx.currentTime + 0.15,
+          );
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.2);
+        } catch (e) {}
+      }
+
+      /* ─── Vibration ─── */
+      function vibrate() {
+        if (navigator.vibrate) navigator.vibrate(40);
+      }
+
+      /* ─── Main click ─── */
+      function triggerCount() {
+        if (completing) return;
+        count++;
+        todayJap++;
+        totalJap++;
+        localStorage.setItem("today_jap", todayJap);
+        localStorage.setItem("total_jap", totalJap);
+
+        vibrate();
+        playClick();
+        pulseRing();
+
+        const btn = document.getElementById("mainBtn");
+        btn.style.transform = "translate(-50%,-50%) scale(0.93)";
+        setTimeout(() => {
+          btn.style.transform = "translate(-50%,-50%) scale(1)";
+        }, 120);
+
+        if (count >= TOTAL) {
+          completing = true;
+          malasDone++;
+          updateUI();
+          playBell();
+          launchConfetti();
+          setTimeout(() => {
+            document.getElementById("modal").classList.add("show");
+          }, 500);
+        } else {
+          updateUI();
+        }
+      }
+
+      /* ─── Reset ─── */
+      function doReset() {
+        if (!confirm("রিসেট করতে চান?")) return;
+        count = 0;
+        completing = false;
+        updateUI();
+      }
+
+      function closeModal() {
+        document.getElementById("modal").classList.remove("show");
+        count = 0;
+        completing = false;
+        updateUI();
+      }
+
+      /* ─── Nav ─── */
+      const sectionMap = {
+        counter: "sec-counter",
+        mantra: "sec-mantra",
+        shastra: "sec-shastra",
+        contact: "sec-contact",
+      };
+
+      function showSection(key, el) {
+        document
+          .querySelectorAll("section")
+          .forEach((s) => s.classList.remove("active-section"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        const sec = document.getElementById(sectionMap[key] || "sec-counter");
+        if (sec) sec.classList.add("active-section");
+        if (el) el.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ─── Quote rotation ─── */
+      const quotes = [
+        "হরে কৃষ্ণ হরে কৃষ্ণ, কৃষ্ণ কৃষ্ণ হরে হরে।<br>হরে রাম হরে রাম, রাম রাম হরে হরে ॥",
+        "ॐ নমো ভগবতে বাসুদেবায়<br>— বিষ্ণুর দ্বাদশাক্ষরী মন্ত্র",
+        "ॐ নমঃ শিবায়<br>— শিবের পঞ্চাক্ষরী মন্ত্র",
+        "সর্বধর্মান্ পরিত্যজ্য মামেকং শরণং ব্রজ।<br>— গীতা ১৮.৬৬",
+        "যদা যদা হি ধর্মস্য গ্লানির্ভবতি ভারত।<br>— গীতা ৪.৭",
+      ];
+
+      let qIdx = 0;
+      function rotateQuote() {
+        const el = document.getElementById("quoteText");
+        if (!el) return;
+        el.style.opacity = "0";
+        setTimeout(() => {
+          qIdx = (qIdx + 1) % quotes.length;
+          el.innerHTML = quotes[qIdx];
+          el.style.opacity = "1";
+        }, 400);
+      }
+      setInterval(rotateQuote, 8000);
+
+      /* ─── Init ─── */
+      initBeads();
+      updateUI();
+    </script>
+  </body>
+</html>
